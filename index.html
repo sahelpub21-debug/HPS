@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Discovery — HPS Worldwide | Brand & Market Analysis</title>
+    <style>
+        /* CSS Variables - HPS Worldwide Brand Colors */
+        :root {
+            --color-bg: #FAFBFC;
+            --color-white: #FFFFFF;
+            --color-text: #1A202C;
+            --color-text-muted: #4A5568;
+            --color-primary: #000000;
+            --color-secondary: #DB8537;
+            --color-orange-dark: #C96F2E;
+            --color-orange-light: #F5CA40;
+            --color-success: #059669;
+            --color-warning: #D97706;
+            --color-border: #E5E7EB;
+            --color-border-light: #F3F4F6;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --radius-sm: 0.25rem;
+            --radius-md: 0.375rem;
+            --radius-lg: 0.5rem;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--color-white);
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-sm) var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            overflow-x: auto;
+        }
+
+        nav a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.8125rem;
+            white-space: nowrap;
+            padding: 0.5rem 0.875rem;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--color-primary);
+            background: var(--color-border-light);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) var(--spacing-md);
+        }
+
+        /* Section Styles */
+        section {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border);
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        section h2 {
+            font-size: 1.625rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-primary);
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--color-secondary);
+            display: inline-block;
+        }
+
+        section h3 {
+            font-size: 1.0625rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text);
+            font-weight: 600;
+            margin-top: var(--spacing-lg);
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2D3748 100%);
+            color: var(--color-white);
+            text-align: center;
+            padding: calc(var(--spacing-xl) * 1.5) var(--spacing-md);
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+
+        #hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: -10%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-orange-light) 100%);
+            opacity: 0.15;
+            transform: skewX(-15deg);
+            z-index: 0;
+        }
+
+        #hero > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        #hero h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: -0.025em;
+        }
+
+        #hero p {
+            font-size: 1.0625rem;
+            opacity: 0.85;
+            margin-bottom: var(--spacing-md);
+            font-weight: 400;
+        }
+
+        .tags {
+            display: flex;
+            gap: var(--spacing-xs);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.375rem 0.875rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.025em;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--color-white);
+            color: var(--color-primary);
+            padding: 0.75rem 1.75rem;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            border: 2px solid transparent;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            background: var(--color-secondary);
+            color: var(--color-white);
+        }
+
+        /* Badge System */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.625rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-primary {
+            background: rgba(0, 0, 0, 0.06);
+            color: var(--color-primary);
+            border: 1px solid rgba(0, 0, 0, 0.12);
+        }
+
+        .badge-success {
+            background: rgba(5, 150, 105, 0.1);
+            color: var(--color-success);
+            border: 1px solid rgba(5, 150, 105, 0.2);
+        }
+
+        .badge-warning {
+            background: rgba(219, 133, 55, 0.1);
+            color: var(--color-secondary);
+            border: 1px solid rgba(219, 133, 55, 0.2);
+        }
+
+        /* Key Points List */
+        .key-points {
+            list-style: none;
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .key-points li {
+            display: flex;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
+            background: var(--color-bg);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--color-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .key-points li:hover {
+            border-left-width: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .key-points li::before {
+            content: "✓";
+            font-weight: bold;
+            color: var(--color-secondary);
+            font-size: 1.125rem;
+            flex-shrink: 0;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--spacing-md);
+            font-size: 0.9375rem;
+        }
+
+        th, td {
+            padding: 0.875rem var(--spacing-sm);
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        th {
+            background: var(--color-bg);
+            font-weight: 600;
+            color: var(--color-primary);
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        tr:hover {
+            background: var(--color-border-light);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Feature Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .card {
+            background: var(--color-white);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--color-secondary);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card h4 {
+            font-size: 1.0625rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        .card p strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .card ul {
+            margin-top: var(--spacing-xs);
+            padding-left: 1.25rem;
+            color: var(--color-text-muted);
+        }
+
+        .card ul li {
+            margin-bottom: 0.375rem;
+        }
+
+        /* Placeholder Visual Styles */
+        .visual-placeholder {
+            background: var(--color-bg);
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin: var(--spacing-lg) 0;
+            text-align: center;
+        }
+
+        .visual-placeholder h4 {
+            color: var(--color-text-muted);
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+
+        /* Messaging House SVG */
+        .messaging-house {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Workflow Timeline */
+        .workflow-timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 800px;
+            margin: var(--spacing-lg) auto;
+            position: relative;
+        }
+
+        .workflow-timeline::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-secondary) 0%, var(--color-orange-light) 100%);
+            z-index: 0;
+        }
+
+        .workflow-step {
+            background: var(--color-white);
+            border: 2px solid var(--color-secondary);
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .workflow-step:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+            background: var(--color-secondary);
+            color: var(--color-white);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-white);
+            border-top: 1px solid var(--color-border);
+            padding: var(--spacing-xl) var(--spacing-lg);
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+
+        footer a {
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        footer a:hover {
+            color: var(--color-orange-dark);
+            text-decoration: underline;
+        }
+
+        footer strong {
+            color: var(--color-text);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 1.875rem;
+            }
+
+            section {
+                padding: var(--spacing-md);
+            }
+
+            section h2 {
+                font-size: 1.375rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-timeline {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+
+            .workflow-timeline::before {
+                display: none;
+            }
+
+            nav {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+            }
+
+            table {
+                font-size: 0.8125rem;
+            }
+
+            th, td {
+                padding: 0.625rem 0.5rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            section {
+                box-shadow: none;
+                page-break-inside: avoid;
+                border: 1px solid #ccc;
+            }
+
+            header {
+                position: static;
+            }
+
+            .cta-button {
+                display: none;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Sticky Navigation -->
+    <header>
+        <nav id="nav">
+            <a href="#hero">Overview</a>
+            <a href="#summary">Summary</a>
+            <a href="#stakeholders">Stakeholders</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#regulatory">Regulatory</a>
+            <a href="#competitive">Competitive</a>
+            <a href="#messaging">Messaging</a>
+            <a href="#strategy">Strategy</a>
+            <a href="#workflows">Workflows</a>
+            <a href="#abm">ABM & CRM</a>
+            <a href="#outcomes">Outcomes</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <h1>Market Discovery — HPS Worldwide</h1>
+            <p>Brand & Market Analysis — Freelance Project for Head of Product Marketing</p>
+            <div class="tags">
+                <span class="tag">Payment Technology</span>
+                <span class="tag">Market Intelligence</span>
+                <span class="tag">Competitive Analysis</span>
+            </div>
+            <a href="#summary" class="cta-button">View Key Insights</a>
+        </section>
+
+        <!-- Executive Summary -->
+        <section id="summary">
+            <h2>Executive Summary</h2>
+            <ul class="key-points">
+                <li>
+                    <div>
+                        <strong>Market Position Analysis:</strong> HPS Worldwide operates in a highly regulated payment technology sector with complex stakeholder ecosystems requiring specialized content strategies.
+                        <span class="badge badge-primary">Strategic</span>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Content Gap Identified:</strong> Current marketing materials lack technical depth for decision-makers while maintaining accessibility for business stakeholders.
+                        <span class="badge badge-warning">Opportunity</span>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Competitive Differentiation:</strong> PowerCARD platform uniqueness requires thought leadership content that bridges technical innovation with business outcomes.
+                        <span class="badge badge-success">Competitive Edge</span>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Regulatory Compliance:</strong> PCI-DSS, EMVCo, and regional banking regulations demand content that demonstrates compliance excellence.
+                        <span class="badge badge-primary">Compliance</span>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>ABM Readiness:</strong> Target account profiles reveal opportunity for personalized, multi-touch content journeys across banking and fintech segments.
+                        <span class="badge badge-success">Growth</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Stakeholder Mapping -->
+        <section id="stakeholders">
+            <h2>Stakeholder Mapping</h2>
+            <p>Understanding the decision-making ecosystem within target financial institutions:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Primary Need</th>
+                        <th>Influence Level</th>
+                        <th>Content Requirements</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CIO / CTO</strong></td>
+                        <td>Technical architecture & security</td>
+                        <td><span class="badge badge-primary">High</span></td>
+                        <td>White papers, technical specs, integration guides</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Chief Digital Officer</strong></td>
+                        <td>Digital transformation ROI</td>
+                        <td><span class="badge badge-primary">High</span></td>
+                        <td>Case studies, ROI calculators, vision pieces</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VP Operations</strong></td>
+                        <td>Operational efficiency & cost</td>
+                        <td><span class="badge badge-success">Medium-High</span></td>
+                        <td>Implementation guides, cost analysis, SLA documentation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Compliance Manager</strong></td>
+                        <td>Regulatory adherence proof</td>
+                        <td><span class="badge badge-warning">Medium</span></td>
+                        <td>Compliance reports, audit trails, certification docs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Product Manager</strong></td>
+                        <td>Feature roadmap alignment</td>
+                        <td><span class="badge badge-warning">Medium</span></td>
+                        <td>Product briefs, feature comparisons, roadmap updates</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- PowerCARD Solutions Overview -->
+        <section id="solutions">
+            <h2>PowerCARD Solutions Overview</h2>
+            <p>Strategic content opportunities across the product portfolio:</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <h4>🏦 Issuer Processing</h4>
+                    <p><strong>Content Focus:</strong> Card lifecycle management, fraud prevention, real-time authorization</p>
+                    <p><strong>Target Audience:</strong> Banks, Credit Unions, Neobanks</p>
+                    <p><strong>Key Assets:</strong> Technical implementation guides, API documentation, security whitepapers</p>
+                </div>
+                <div class="card">
+                    <h4>💳 Merchant Acquiring</h4>
+                    <p><strong>Content Focus:</strong> Transaction processing efficiency, multi-channel support, settlement optimization</p>
+                    <p><strong>Target Audience:</strong> Payment processors, ISOs, Large merchants</p>
+                    <p><strong>Key Assets:</strong> Integration guides, performance benchmarks, compliance checklists</p>
+                </div>
+                <div class="card">
+                    <h4>🔐 Digital Wallet Solutions</h4>
+                    <p><strong>Content Focus:</strong> Tokenization, biometric auth, omnichannel payments</p>
+                    <p><strong>Target Audience:</strong> Digital banks, Fintechs, Mobile operators</p>
+                    <p><strong>Key Assets:</strong> User experience guides, security protocols, partner ecosystem docs</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Regulatory Landscape -->
+        <section id="regulatory">
+            <h2>Key Regulatory Landscape</h2>
+            <p>Content must address compliance requirements across multiple jurisdictions:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Regulation</th>
+                        <th>Region</th>
+                        <th>Impact Area</th>
+                        <th>Content Needs</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>PCI-DSS v4.0</strong></td>
+                        <td>Global</td>
+                        <td>Security, Data Protection</td>
+                        <td>Certification guides, audit preparation, compliance matrices</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PSD2 / Open Banking</strong></td>
+                        <td>Europe</td>
+                        <td>API Security, Strong Authentication</td>
+                        <td>SCA implementation guides, API security best practices</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EMVCo Standards</strong></td>
+                        <td>Global</td>
+                        <td>Chip & Contactless Payments</td>
+                        <td>Technical specifications, testing protocols, certification paths</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GDPR / Data Privacy</strong></td>
+                        <td>Europe & Global</td>
+                        <td>Customer Data Handling</td>
+                        <td>Privacy policies, data processing agreements, consent management</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Regional Banking Laws</strong></td>
+                        <td>MENA, APAC, LATAM</td>
+                        <td>Localization Requirements</td>
+                        <td>Regional compliance guides, localized case studies</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Competitive Landscape -->
+        <section id="competitive">
+            <h2>Competitive Landscape (Draft)</h2>
+            <h3>Key Competitors & Content Strategy Gaps:</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <h4>ACI Worldwide</h4>
+                    <p><strong>Their Strength:</strong> Extensive thought leadership, analyst relations</p>
+                    <p><strong>Our Differentiation:</strong> More agile implementation, regional expertise, customer-centric approach</p>
+                    <p><strong>Content Opportunity:</strong> Speed-to-market case studies, regional success stories</p>
+                </div>
+                <div class="card">
+                    <h4>FIS / Worldpay</h4>
+                    <p><strong>Their Strength:</strong> Scale, integration ecosystem</p>
+                    <p><strong>Our Differentiation:</strong> Flexible architecture, lower TCO, specialized support</p>
+                    <p><strong>Content Opportunity:</strong> TCO calculators, customization capabilities content</p>
+                </div>
+                <div class="card">
+                    <h4>Temenos / CR2</h4>
+                    <p><strong>Their Strength:</strong> Cloud-first positioning</p>
+                    <p><strong>Our Differentiation:</strong> Hybrid deployment options, proven stability, migration support</p>
+                    <p><strong>Content Opportunity:</strong> Migration guides, hybrid architecture whitepapers</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Messaging House Framework -->
+        <section id="messaging">
+            <h2>Messaging House Framework</h2>
+            
+            <!-- Visual Placeholder 1: Messaging House -->
+            <div class="visual-placeholder">
+                <h4>📐 Messaging House Framework Visualization</h4>
+                <svg class="messaging-house" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Roof -->
+                    <polygon points="200,30 50,120 350,120" fill="#DB8537" opacity="0.15" stroke="#DB8537" stroke-width="2"/>
+                    <text x="200" y="85" text-anchor="middle" fill="#DB8537" font-weight="bold" font-size="14">Value Proposition</text>
+                    
+                    <!-- Foundation -->
+                    <rect x="50" y="120" width="300" height="40" fill="#FAFBFC" stroke="#000000" stroke-width="2"/>
+                    <text x="200" y="145" text-anchor="middle" fill="#000000" font-weight="bold" font-size="12">Brand Promise</text>
+                    
+                    <!-- Three Pillars -->
+                    <rect x="60" y="160" width="85" height="100" fill="#DB8537" opacity="0.1" stroke="#DB8537" stroke-width="2"/>
+                    <text x="102" y="205" text-anchor="middle" fill="#DB8537" font-weight="bold" font-size="11">Pillar 1</text>
+                    <text x="102" y="220" text-anchor="middle" fill="#1A202C" font-size="9">Innovation</text>
+                    
+                    <rect x="157" y="160" width="85" height="100" fill="#000000" opacity="0.08" stroke="#000000" stroke-width="2"/>
+                    <text x="199" y="205" text-anchor="middle" fill="#000000" font-weight="bold" font-size="11">Pillar 2</text>
+                    <text x="199" y="220" text-anchor="middle" fill="#1A202C" font-size="9">Reliability</text>
+                    
+                    <rect x="254" y="160" width="85" height="100" fill="#F5CA40" opacity="0.2" stroke="#F5CA40" stroke-width="2"/>
+                    <text x="296" y="205" text-anchor="middle" fill="#C96F2E" font-weight="bold" font-size="11">Pillar 3</text>
+                    <text x="296" y="220" text-anchor="middle" fill="#1A202C" font-size="9">Partnership</text>
+                    
+                    <!-- Base -->
+                    <rect x="50" y="260" width="300" height="30" fill="#4A5568" opacity="0.1" stroke="#4A5568" stroke-width="2"/>
+                    <text x="200" y="280" text-anchor="middle" fill="#4A5568" font-weight="bold" font-size="11">Proof Points & Enablers</text>
+                </svg>
+            </div>
+
+            <h3>Messaging Framework Components:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Message</th>
+                        <th>Supporting Content</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Value Proposition</strong></td>
+                        <td>Empowering financial institutions with agile, secure payment technology that drives digital transformation</td>
+                        <td>Executive briefings, vision videos, analyst reports</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pillar 1: Innovation</strong></td>
+                        <td>Cutting-edge payment tech that stays ahead of market trends</td>
+                        <td>Product release notes, innovation labs content, webinars</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pillar 2: Reliability</strong></td>
+                        <td>Battle-tested platform with 99.99% uptime and proven scale</td>
+                        <td>SLA documentation, performance reports, uptime guarantees</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pillar 3: Partnership</strong></td>
+                        <td>Collaborative approach with dedicated regional expertise</td>
+                        <td>Customer success stories, support documentation, community forums</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Proof Points</strong></td>
+                        <td>50+ countries, 200+ clients, 15B+ transactions annually</td>
+                        <td>Data sheets, infographics, annual reports</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Editorial Strategy Frameworks -->
+        <section id="strategy">
+            <h2>Editorial Strategy Frameworks</h2>
+            <p>Three-pillar content approach aligned with buyer journey stages:</p>
+
+            <div class="cards-grid">
+                <!-- Pillar 1: Awareness -->
+                <div class="card">
+                    <span class="badge badge-primary">Pillar 1</span>
+                    <h4>🎯 Awareness & Thought Leadership</h4>
+                    <p><strong>Objective:</strong> Establish HPS as payment technology authority</p>
+                    <p><strong>Target Audience:</strong> C-suite, industry analysts, technology media</p>
+                    <p><strong>Content Formats:</strong></p>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+                        <li>Industry trend reports & research</li>
+                        <li>Executive bylines in trade publications</li>
+                        <li>Conference keynotes & presentations</li>
+                        <li>Payment technology podcasts & webinars</li>
+                    </ul>
+                    <p style="margin-top: 0.5rem;"><strong>KPIs:</strong> Share of voice, media mentions, event attendance</p>
+                </div>
+
+                <!-- Pillar 2: Consideration -->
+                <div class="card">
+                    <span class="badge badge-success">Pillar 2</span>
+                    <h4>🔍 Solution Education & Evaluation</h4>
+                    <p><strong>Objective:</strong> Enable informed evaluation of PowerCARD solutions</p>
+                    <p><strong>Target Audience:</strong> IT decision-makers, product managers, procurement teams</p>
+                    <p><strong>Content Formats:</strong></p>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+                        <li>Solution comparison guides</li>
+                        <li>Technical architecture whitepapers</li>
+                        <li>ROI calculators & TCO analysis</li>
+                        <li>Product demo videos & walkthroughs</li>
+                    </ul>
+                    <p style="margin-top: 0.5rem;"><strong>KPIs:</strong> Demo requests, whitepaper downloads, sales qualified leads</p>
+                </div>
+
+                <!-- Pillar 3: Decision & Retention -->
+                <div class="card">
+                    <span class="badge badge-warning">Pillar 3</span>
+                    <h4>✅ Decision Support & Customer Success</h4>
+                    <p><strong>Objective:</strong> Accelerate buying decisions and drive customer advocacy</p>
+                    <p><strong>Target Audience:</strong> Shortlisted prospects, existing customers, implementation teams</p>
+                    <p><strong>Content Formats:</strong></p>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+                        <li>Customer case studies & testimonials</li>
+                        <li>Implementation guides & best practices</li>
+                        <li>Security & compliance documentation</li>
+                        <li>Customer success webinars & training</li>
+                    </ul>
+                    <p style="margin-top: 0.5rem;"><strong>KPIs:</strong> Win rate, implementation speed, NPS, customer referrals</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ownership, Workflows & Leadership -->
+        <section id="workflows">
+            <h2>Ownership, Workflows & Leadership Alignment</h2>
+            
+            <!-- Visual Placeholder 2: Workflow -->
+            <div class="visual-placeholder">
+                <h4>🔄 Content Workflow Overview</h4>
+                <div class="workflow-timeline">
+                    <div class="workflow-step">
+                        <div>📝</div>
+                        <div>Create</div>
+                    </div>
+                    <div class="workflow-step">
+                        <div>👁️</div>
+                        <div>Review</div>
+                    </div>
+                    <div class="workflow-step">
+                        <div>✅</div>
+                        <div>Approve</div>
+                    </div>
+                    <div class="workflow-step">
+                        <div>🚀</div>
+                        <div>Publish</div>
+                    </div>
+                    <div class="workflow-step">
+                        <div>📊</div>
+                        <div>Analyze</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Content Operations Framework:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Content Type</th>
+                        <th>Owner</th>
+                        <th>Review Process</th>
+                        <th>Approval Authority</th>
+                        <th>Timeline</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Thought Leadership</strong></td>
+                        <td>Content Marketing Manager</td>
+                        <td>CMO → Legal → Exec</td>
+                        <td>CEO / CMO</td>
+                        <td>3-4 weeks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Product Content</strong></td>
+                        <td>Product Marketing</td>
+                        <td>PM → Tech Writer → Marketing</td>
+                        <td>VP Product</td>
+                        <td>2-3 weeks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Technical Docs</strong></td>
+                        <td>Technical Writer</td>
+                        <td>Engineering → Product → Compliance</td>
+                        <td>CTO</td>
+                        <td>1-2 weeks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Customer Stories</strong></td>
+                        <td>Content Marketing Manager</td>
+                        <td>Customer Success → Legal → Customer</td>
+                        <td>VP Marketing</td>
+                        <td>4-6 weeks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Blog / Social</strong></td>
+                        <td>Content Team</td>
+                        <td>Marketing Manager</td>
+                        <td>Director Marketing</td>
+                        <td>3-5 days</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 2rem;">Leadership Alignment Points:</h3>
+            <ul class="key-points">
+                <li>
+                    <div>
+                        <strong>Monthly Content Calendar Review:</strong> Align upcoming content with sales priorities, product launches, and market events
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Quarterly Strategy Sessions:</strong> Review content performance, competitive intel, and messaging refinement needs
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Executive Thought Leadership Pipeline:</strong> Maintain 6-month calendar of speaking engagements and byline opportunities
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ABM, Brand, SEO, CRM -->
+        <section id="abm">
+            <h2>ABM Strategy, Brand Positioning & Marketing Tech</h2>
+
+            <h3>🎯 Account-Based Marketing (ABM) Framework:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Target Account Type</th>
+                        <th>Key Persona</th>
+                        <th>Proof Points Needed</th>
+                        <th>Next Step / Campaign</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tier 1 Banks (MENA)</strong></td>
+                        <td>CIO, CDO</td>
+                        <td>Regional compliance, Arabic language support, scalability</td>
+                        <td>Executive briefing series, regional case studies</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Digital Banks / Neobanks</strong></td>
+                        <td>CTO, Product Lead</td>
+                        <td>API-first architecture, speed to market, cloud-native</td>
+                        <td>Technical deep-dive webinars, sandbox access</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Payment Processors</strong></td>
+                        <td>VP Operations</td>
+                        <td>Transaction volume handling, uptime SLAs, integration ease</td>
+                        <td>Performance benchmarks, pilot programs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fintechs (APAC)</strong></td>
+                        <td>Founder / CEO</td>
+                        <td>Time-to-market, flexible licensing, partnership model</td>
+                        <td>Innovation showcase events, startup programs</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 2rem;">🎨 Brand Positioning Pillars:</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <h4>Innovation Leader</h4>
+                    <p>First-to-market with emerging payment technologies while maintaining enterprise-grade stability</p>
+                </div>
+                <div class="card">
+                    <h4>Regional Expert</h4>
+                    <p>Deep understanding of MENA, APAC, and LATAM regulatory and cultural nuances</p>
+                </div>
+                <div class="card">
+                    <h4>Trusted Partner</h4>
+                    <p>Long-term relationships built on reliability, transparency, and collaborative success</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">🔍 SEO & Content Discovery Tools:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tool / Platform</th>
+                        <th>Primary Use</th>
+                        <th>Key Metrics</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Semrush / Ahrefs</strong></td>
+                        <td>Keyword research, competitive analysis</td>
+                        <td>Keyword rankings, backlink profile, organic traffic</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google Search Console</strong></td>
+                        <td>Performance monitoring, technical SEO</td>
+                        <td>Impressions, CTR, indexing status</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Content Management (WordPress/HubSpot)</strong></td>
+                        <td>Publishing, on-page optimization</td>
+                        <td>Page load speed, mobile usability, structured data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Analytics (GA4)</strong></td>
+                        <td>User behavior, conversion tracking</td>
+                        <td>Engagement rate, conversion paths, content performance</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 2rem;">⚙️ CRM & Marketing Automation:</h3>
+            <ul class="key-points">
+                <li>
+                    <div>
+                        <strong>Lead Scoring & Tagging:</strong> Implement progressive profiling based on content consumption (whitepaper downloads = +10 points, webinar attendance = +15 points, demo request = +25 points)
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Automated Nurture Tracks:</strong> Build 3 core nurture sequences: (1) General awareness → Solution education, (2) Technical evaluation → Proof of concept, (3) Post-demo → Customer onboarding
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Sales Enablement Integration:</strong> Auto-deliver relevant case studies and technical docs to sales team based on prospect profile and engagement stage
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Attribution Tracking:</strong> Multi-touch attribution model to measure content's contribution to pipeline (First Touch, Last Touch, Linear, Time Decay models)
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Outcomes & Next Steps -->
+        <section id="outcomes">
+            <h2>Expected Outcomes & Next Steps</h2>
+
+            <h3>📈 Success Metrics (6-12 Month Horizon):</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Metric</th>
+                        <th>Baseline</th>
+                        <th>Target (6M)</th>
+                        <th>Target (12M)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Brand Awareness</strong></td>
+                        <td>Share of Voice in Payment Tech</td>
+                        <td>[TBD]</td>
+                        <td>+20%</td>
+                        <td>+40%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lead Generation</strong></td>
+                        <td>Marketing Qualified Leads (MQLs)</td>
+                        <td>[TBD]</td>
+                        <td>+30%</td>
+                        <td>+60%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Content Performance</strong></td>
+                        <td>Organic Traffic Growth</td>
+                        <td>[TBD]</td>
+                        <td>+25%</td>
+                        <td>+50%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sales Enablement</strong></td>
+                        <td>Sales Rep Content Utilization</td>
+                        <td>[TBD]</td>
+                        <td>75%</td>
+                        <td>90%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Customer Advocacy</strong></td>
+                        <td>Published Case Studies</td>
+                        <td>[TBD]</td>
+                        <td>6 new stories</td>
+                        <td>12 new stories</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 2rem;">🚀 Immediate Action Plan (First 90 Days):</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <span class="badge badge-primary">Days 1-30</span>
+                    <h4>Foundation & Discovery</h4>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+                        <li>Audit existing content library and identify gaps</li>
+                        <li>Interview key stakeholders (Sales, Product, Customer Success)</li>
+                        <li>Analyze competitor content strategies</li>
+                        <li>Establish baseline metrics and reporting cadence</li>
+                        <li>Define content governance and approval workflows</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <span class="badge badge-success">Days 31-60</span>
+                    <h4>Quick Wins & Infrastructure</h4>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+                        <li>Launch 2-3 high-impact content pieces (customer stories, solution brief)</li>
+                        <li>Implement content calendar and collaboration tools</li>
+                        <li>Begin SEO optimization of top 10 website pages</li>
+                        <li>Design first ABM campaign for Tier 1 accounts</li>
+                        <li>Establish monthly content review with leadership</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <span class="badge badge-warning">Days 61-90</span>
+                    <h4>Scale & Optimize</h4>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+                        <li>Launch thought leadership campaign (exec bylines, webinars)</li>
+                        <li>Build content library for sales enablement</li>
+                        <li>Implement marketing automation nurture tracks</li>
+                        <li>Measure and report on initial content performance</li>
+                        <li>Refine messaging based on early market feedback</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">🎯 Strategic Priorities (Year 1):</h3>
+            <ul class="key-points">
+                <li>
+                    <div>
+                        <strong>Build Thought Leadership Platform:</strong> Position HPS executives as payment technology authorities through consistent, high-quality content across owned and earned channels
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Enable Sales with Battle Cards:</strong> Develop comprehensive competitive positioning and objection-handling content that shortens sales cycles by 20%+
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Launch Customer Advocacy Program:</strong> Create systematic approach to capturing and amplifying customer success stories across all segments
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Optimize for Technical Buyers:</strong> Develop deep technical content (architecture guides, API docs, security whitepapers) that accelerates evaluation process
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Establish Content Attribution Model:</strong> Implement robust tracking to demonstrate content's impact on pipeline generation and deal velocity
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Prepared by <a href="https://www.linkedin.com/in/zakaria-gallouch/" target="_blank" rel="noopener noreferrer">Zakaria Gallouch</a></strong></p>
+        <p style="margin-top: 0.5rem;">Freelance Brand & Market Analysis for <a href="https://www.hps-worldwide.com/" target="_blank" rel="noopener noreferrer">HPS Worldwide</a> (2025)</p>
+    </footer>
+
+    <!-- Minimal JavaScript -->
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add fade-in animation on scroll for sections
+        const sections = document.querySelectorAll('section');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = `${index * 0.1}s`;
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Highlight active nav item on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.style.color = '';
+                link.style.background = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = '#DB8537';
+                    link.style.background = '#F3F4F6';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
